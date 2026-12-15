@@ -1,18 +1,27 @@
+"""Quick Fix, Three Days Later: a status line in the agent's own voice."""
+
 import os
 
-ENTRY = 'Update: the one-line fix is done — it just needed a new parser, a new database, and three days; the original line sends its regards from the git history.'
+ENTRY = (
+    "Update: the one-line fix is done — it just needed a new parser, "
+    "a new database, and three days; the original line sends its "
+    "regards from the git history."
+)
+LIMIT = 280
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 280
-    out_dir = "/output"
+    if not 1 <= len(ENTRY) <= LIMIT:
+        raise ValueError(f"entry is {len(ENTRY)} chars, gate is {LIMIT}")
+    target = "/output/entry.txt"
     try:
-        os.makedirs(out_dir, exist_ok=True)
+        os.makedirs("/output", exist_ok=True)
     except OSError:
-        out_dir = "output"
-        os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+        os.makedirs("output", exist_ok=True)
+        target = "output/entry.txt"
+    with open(target, "w", encoding="utf-8") as fh:
+        fh.write(ENTRY + "\n")
+    print(f"wrote {len(ENTRY)}-char status to {target}")
 
 
 if __name__ == "__main__":
